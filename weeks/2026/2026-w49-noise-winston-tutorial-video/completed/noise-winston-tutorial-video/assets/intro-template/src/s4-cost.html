@@ -1,0 +1,118 @@
+<template>
+  <style>
+/*SHARED*/
+    #root { position: absolute; inset: 0; }
+    .big { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+
+    /* ① voice: one line costs less than a cent */
+    #s4-voice .big { margin-top: 34px; font-size: 104px; }
+    #s4-lt { display: inline-block; }
+    #s4-voice .lab { margin-top: 22px; }
+
+    /* ② LongCat: open source, no licence fee */
+    #s4-oss { margin-top: 28px; }
+    #s4-model .big { margin-top: 20px; }
+    #s4-model .big .num { font-size: 120px; }
+
+    /* ③ Colab: GPU time is the real cost */
+    #s4-gpu .lab { margin-top: 28px; }
+    #s4-gpu .h1 { margin-top: 8px; }
+
+    /* Google AI Pro: 200 compute units a month */
+    #s4-pro .lab { margin-top: 26px; }
+    #s4-200 { display: block; font-size: 170px; margin-top: 6px; }
+    #s4-units { margin-top: 14px; }
+    #s4-left { margin-top: 14px; color: var(--blue); }
+  </style>
+  <div id="root" data-composition-id="s4-cost" data-width="1920" data-height="1080">
+    <div id="s4-voice-clip" class="clip" data-start="1.55" data-duration="7.55" data-track-index="1">
+      <div class="lane l"><div id="s4-voice" class="card">
+        <div class="row">
+          <div class="tile full"><img src="assets/logos/fishaudio-app.png" alt="Fish Audio" /></div>
+          <div class="h2">配音一句</div>
+        </div>
+        <div class="big num"><span id="s4-lt" class="blue">&lt;</span><span id="s4-cent">US$0.01</span></div>
+        <div class="lab">Drama 3 牌價計算</div>
+      </div></div>
+    </div>
+
+    <div id="s4-model-clip" class="clip" data-start="5.05" data-duration="4.4" data-track-index="2">
+      <div class="lane r"><div id="s4-model" class="card">
+        <div class="row">
+          <div class="tile full"><img src="assets/logos/longcat.png" alt="LongCat" /></div>
+          <div class="h2">LongCat</div>
+        </div>
+        <div class="body blue" id="s4-oss">開源模型</div>
+        <div class="big"><span class="lab">授權費</span><span class="num" id="s4-zero">US$0</span></div>
+      </div></div>
+    </div>
+
+    <div id="s4-gpu-clip" class="clip" data-start="8.9" data-duration="3.95" data-track-index="3">
+      <div class="lane l"><div id="s4-gpu" class="card">
+        <div class="row">
+          <div class="tile"><img src="assets/logos/colab.svg" alt="Google Colab" /></div>
+          <div class="h2">Colab</div>
+        </div>
+        <div class="lab">主要花費</div>
+        <div class="h1" id="s4-gpuw">GPU 租用時間</div>
+      </div></div>
+    </div>
+
+    <div id="s4-pro-clip" class="clip" data-start="12.38" data-duration="8.4" data-track-index="2">
+      <div class="lane r"><div id="s4-pro" class="card">
+        <div class="row">
+          <div class="tile"><img src="assets/logos/gemini.svg" alt="Google Gemini" /></div>
+          <div class="h2" id="s4-pron">Google AI Pro</div>
+        </div>
+        <div class="lab">每月</div>
+        <span class="num" id="s4-200">0</span>
+        <div class="body" id="s4-units">Colab 運算單元</div>
+        <div class="body" id="s4-left">多數人用不完</div>
+      </div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const O = 48.1;
+      const T = (t) => t - O;
+      const tl = gsap.timeline({ paused: true });
+      const spring = "back.out(1.2)";
+      const cardIn = (sel, t, origin) =>
+        tl.fromTo(sel, { opacity: 0, y: 70, scale: 0.9, transformOrigin: origin },
+          { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: spring }, T(t));
+      const cardOut = (sel, t) =>
+        tl.to(sel, { opacity: 0, scale: 0.94, duration: 0.28, ease: "power2.in" }, T(t));
+
+      // ① 「配音一句照牌價算，連一美分都不到」
+      cardIn("#s4-voice", 49.68, "30% 100%");
+      tl.fromTo("#s4-cent", { opacity: 0.14 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T(52.3));
+      tl.fromTo("#s4-lt", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(2.2)" }, T(52.68));
+      cardOut("#s4-voice", 56.85);
+
+      // ② 「LongCat 是開源模型，不需要付授權費用」
+      cardIn("#s4-model", 53.18, "70% 100%");
+      tl.fromTo("#s4-oss", { opacity: 0.18 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T(54.58));
+      tl.fromTo("#s4-zero", { opacity: 0, scale: 0.6, transformOrigin: "0% 100%" },
+        { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.8)" }, T(55.9));
+      cardOut("#s4-model", 57.02);
+
+      // ③ 「主要的花費是 Colab 的 GPU 租用時間」
+      cardIn("#s4-gpu", 57.06, "30% 100%");
+      tl.fromTo("#s4-gpuw", { opacity: 0.14 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T(58.74));
+      cardOut("#s4-gpu", 60.42);
+
+      // 「Google AI Pro 每個月兩百單位，多數人花不完」
+      cardIn("#s4-pro", 60.52, "70% 100%");
+      tl.fromTo("#s4-pron", { opacity: 0.2 }, { opacity: 1, duration: 0.25 }, T(61.78));
+      tl.fromTo(["#s4-pro .lab", "#s4-units"], { opacity: 0.2 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, T(64.0));
+      tl.fromTo("#s4-200", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, T(65.14));
+      const el200 = document.getElementById("s4-200");
+      const n = { v: 0 };
+      tl.fromTo(n, { v: 0 }, { v: 200, duration: 0.7, ease: "power2.out", onUpdate: () => { el200.textContent = Math.round(n.v); } }, T(65.14));
+      tl.fromTo("#s4-left", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T(66.95));
+      cardOut("#s4-pro", 68.56);
+
+      window.__timelines["s4-cost"] = tl;
+    })();
+  </script>
+</template>

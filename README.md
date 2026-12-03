@@ -39,6 +39,8 @@ scripts/     驗證與打包工具
 
 ## 最新內容
 
+- [2026-W49：Noise Winston — 教學影片後製導演](weeks/2026/2026-w49-noise-winston-tutorial-video/README.md)（`0.1.0 Preview`）— 從口播與螢幕錄影整理章節、字幕、操作引導與臉部禁區，附 EP51 開場／主片範本與短片練習。
+
 - [2026-W48：Shift PM — 從 MVP 到 Production 的產品化助手](weeks/2026/2026-w48-shift-pm/README.md) — 收錄原版 `chrome-extension-saas-architect`，附完整外掛商業化路線、25 個避坑案例及三份範本。
 
 - [2026-W47：Forma Studio — 本機數位人角色、定裝照與配音](weeks/2026/2026-w47-forma-studio/README.md)（`0.1.0 Preview`）— 附 Codex 安裝任務、OpenAI 與 Fish Audio 的本機設定及四張操作畫面。基本流程不需要 Colab。
@@ -77,6 +79,8 @@ scripts/     驗證與打包工具
 ## 授權
 
 本倉庫自行創作的程式碼、教材與隨附素材依 [MIT License](LICENSE) 授權。個別週次若含第三方或衍生專案，以該週 `metadata.yml` 與 completed 內授權檔為準；根目錄 MIT 不會覆蓋第三方授權。
+
+W49 Noise Winston 教學影片技能來源未附單獨授權；學員包不加附或套用根目錄 MIT LICENSE。
 
 W48 Shift PM 來源未附單獨授權；學員包不套用倉庫根目錄 MIT，也不加附根目錄 LICENSE。
 

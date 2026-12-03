@@ -1,0 +1,85 @@
+<template>
+  <style>
+/*SHARED*/
+    #root { position: absolute; inset: 0; }
+    #s3-lock .k { color: var(--ink2); }
+    #s3-lock .acc { color: var(--blue); }
+
+    /* 一張圖片 (left) / 一句台詞 (right) */
+    #s3-img .frame { position: relative; width: 468px; height: 468px; border-radius: 28px; overflow: hidden; }
+    #s3-img .frame img { position: absolute; width: 500px; left: -32px; top: -95px; }
+    #s3-img .h1 { margin-top: 26px; }
+    #s3-field { margin-top: 26px; padding: 26px 30px 30px; border-radius: 28px; background: var(--fill); }
+    #s3-field .say { font: 700 48px/1.3 var(--font); min-height: 125px; }
+    .ok { right: -18px; top: -18px; }
+  </style>
+  <div id="root" data-composition-id="s3-thesis" data-width="1920" data-height="1080">
+    <div id="s3-lock-clip" class="clip" data-start="0.04" data-duration="7.6" data-track-index="0">
+      <div class="capsule" id="s3-band">
+        <div class="in" id="s3-lock">
+          <span class="w k" id="s3-w0">今天教你</span>
+          <span class="w" id="s3-w1">用</span>
+          <div class="tile" id="s3-oa"><img src="assets/logos/openai-ink.svg" alt="OpenAI" /></div>
+          <span class="w" id="s3-w2">Codex</span>
+          <span class="w acc" id="s3-w3">低成本</span>
+          <span class="w" id="s3-w4">做出</span>
+          <div class="av" id="s3-av"><img src="assets/img/portrait.png" alt="" /></div>
+          <span class="w" id="s3-w5">AI 數字人角色</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s3-img-clip" class="clip" data-start="7.24" data-duration="3.4" data-track-index="1">
+      <div class="lane l"><div id="s3-img" class="card">
+        <div class="frame"><img src="assets/img/portrait.png" alt="" /></div>
+        <div class="h1">一張圖片</div>
+        <div class="check ok" id="s3-ok1">✓</div>
+      </div></div>
+    </div>
+
+    <div id="s3-line-clip" class="clip" data-start="8.04" data-duration="2.6" data-track-index="2">
+      <div class="lane r"><div id="s3-line" class="card">
+        <div class="h1">一句台詞</div>
+        <div id="s3-field"><div class="say"><!--TYPE:看來你今天--><br /><!--TYPE:不用下班了。--></div></div>
+        <div class="check ok" id="s3-ok2">✓</div>
+      </div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const O = 38.0;
+      const T = (t) => t - O;
+      const tl = gsap.timeline({ paused: true });
+      const spring = "back.out(1.2)";
+
+      // the promise, in the band above his head; each idea lands on its word
+      tl.fromTo("#s3-lock", { opacity: 0, y: -24, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: spring }, T(38.06));
+      const words = [["#s3-w0", 38.2], ["#s3-w1", 40.0], ["#s3-oa", 40.0], ["#s3-w2", 40.1], ["#s3-w3", 41.06],
+        ["#s3-w4", 42.4], ["#s3-av", 43.4], ["#s3-w5", 44.2]];
+      words.forEach(([sel, t]) => {
+        tl.fromTo(sel, { opacity: 0.16 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, T(t));
+      });
+      tl.fromTo("#s3-oa", { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, T(40.0));
+      tl.fromTo("#s3-av", { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, T(43.4));
+      tl.to("#s3-lock", { opacity: 0, y: -16, scale: 0.97, duration: 0.28, ease: "power2.in" }, T(45.3));
+
+      // 一張圖片 (left)
+      tl.fromTo("#s3-img", { opacity: 0, y: 70, scale: 0.9, transformOrigin: "30% 100%" },
+        { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: spring }, T(45.28));
+      tl.fromTo("#s3-img .frame img", { scale: 1.1 }, { scale: 1, duration: 1.0, ease: "power3.out" }, T(45.28));
+      // 一句台詞 (right), typed out
+      tl.fromTo("#s3-line", { opacity: 0, y: 70, scale: 0.9, transformOrigin: "70% 100%" },
+        { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: spring }, T(46.06));
+      gsap.utils.toArray("#s3-line .say .k").forEach((k, i) => {
+        tl.fromTo(k, { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, T(46.4) + i * 0.06);
+      });
+      // 「就可以開始」: both ingredients ticked
+      tl.fromTo("#s3-ok1", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(2.4)" }, T(47.3));
+      tl.fromTo("#s3-ok2", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(2.4)" }, T(47.42));
+      tl.to(["#s3-img", "#s3-line"], { opacity: 0, scale: 0.94, duration: 0.28, ease: "power2.in", stagger: 0.05 }, T(48.25));
+
+      window.__timelines["s3-thesis"] = tl;
+    })();
+  </script>
+</template>

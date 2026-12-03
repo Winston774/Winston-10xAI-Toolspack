@@ -17,3 +17,5 @@ weeks/2026/2026-w47-forma-studio/completed/** -text whitespace=cr-at-eol,-blank-
 weeks/2026/2026-w47-forma-studio/completed/forma-studio/public/ui/lucide-license.txt whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
 # Keep the original Shift PM skill files byte-for-byte, including Markdown hard breaks.
 weeks/2026/2026-w48-shift-pm/completed/chrome-extension-saas-architect/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+# Preserve the supplied tutorial skill snapshot, including Markdown hard breaks.
+weeks/2026/2026-w49-noise-winston-tutorial-video/completed/noise-winston-tutorial-video/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol

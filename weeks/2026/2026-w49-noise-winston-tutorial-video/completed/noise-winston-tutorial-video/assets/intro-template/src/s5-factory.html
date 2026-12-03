@@ -1,0 +1,97 @@
+<template>
+  <style>
+/*SHARED*/
+    #root { position: absolute; inset: 0; }
+    /* the capsule says the formula first, then what it builds */
+    #s5-lockB .acc { color: var(--blue); }
+    #s5-lockA .op { color: var(--ink2); font-weight: 600; }
+
+    #s5-spon .who { margin-top: 26px; }
+    #s5-spon .h1 { margin-top: 6px; }
+    #s5-note { margin-top: 26px; font: 600 36px/1.35 var(--font); color: var(--ink2); }
+
+    #s5-items { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    #s5-items div { height: 76px; padding: 0 28px; border-radius: 22px; background: var(--fill); display: flex; align-items: center; font: 700 40px/1 var(--font); }
+    #s5-desc { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; height: 96px; border-radius: 48px;
+      background: var(--blue); color: #fff; font: 800 44px/1 var(--font); }
+    #s5-arrow { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="s5-factory" data-width="1920" data-height="1080">
+    <div id="s5-lock-clip" class="clip" data-start="0.18" data-duration="10.95" data-track-index="0">
+      <div class="capsule">
+        <div class="in" id="s5-lockA">
+          <span class="w" id="s5-w0">活用</span>
+          <div class="tile" id="s5-colab"><img src="assets/logos/colab.svg" alt="Google Colab" /></div>
+          <span class="w" id="s5-w1">Colab</span>
+          <span class="w op" id="s5-plus">＋</span>
+          <div class="tile full" id="s5-fish"><img src="assets/logos/fishaudio-app.png" alt="Fish Audio" /></div>
+          <span class="w" id="s5-w2">Fish Audio Drama 3</span>
+        </div>
+      </div>
+      <div class="capsule">
+        <div class="in" id="s5-lockB">
+          <span class="w" id="s5-w3">在家搭建</span>
+          <div class="av" id="s5-av"><img src="assets/img/portrait.png" alt="" /></div>
+          <span class="w acc" id="s5-w4">你的數字人工廠</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="s5-spon-clip" class="clip" data-start="9.62" data-duration="5.1" data-track-index="1">
+      <div class="lane l"><div id="s5-spon" class="card">
+        <div class="tile full"><img src="assets/logos/fishaudio-app.png" alt="Fish Audio" /></div>
+        <div class="lab who">本影片由</div>
+        <div class="h1">Fish Audio 贊助</div>
+        <div id="s5-note">人物影像與角色聲音<br />皆為 AI 生成</div>
+      </div></div>
+    </div>
+
+    <div id="s5-pack-clip" class="clip" data-start="11.58" data-duration="5.35" data-track-index="2">
+      <div class="lane r"><div id="s5-pack" class="card">
+        <div class="h1">數字人實作包</div>
+        <div id="s5-items"><div>實戰教學</div><div>配音工具</div><div>對戲範例</div></div>
+        <div id="s5-desc">放在說明欄<span id="s5-arrow">↓</span></div>
+      </div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const O = 68.5;
+      const T = (t) => t - O;
+      const tl = gsap.timeline({ paused: true });
+      const spring = "back.out(1.2)";
+      const cardIn = (sel, t, origin) =>
+        tl.fromTo(sel, { opacity: 0, y: 70, scale: 0.9, transformOrigin: origin },
+          { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: spring }, T(t));
+      const cardOut = (sel, t) =>
+        tl.to(sel, { opacity: 0, scale: 0.94, duration: 0.28, ease: "power2.in" }, T(t));
+
+      // 「活用你的 Colab，配合 Fish Audio Drama 3」 : words land as they are said
+      tl.fromTo("#s5-lockA", { opacity: 0, y: -24, scale: 0.94 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: spring }, T(68.7));
+      [["#s5-w0", 70.2], ["#s5-colab", 70.86], ["#s5-w1", 70.9], ["#s5-plus", 71.54], ["#s5-fish", 71.94], ["#s5-w2", 71.98]]
+        .forEach(([sel, t]) => tl.fromTo(sel, { opacity: 0.16 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, T(t)));
+      [["#s5-colab", 70.86], ["#s5-fish", 71.94]].forEach(([sel, t]) =>
+        tl.fromTo(sel, { scale: 0.55 }, { scale: 1, duration: 0.42, ease: "back.out(2)" }, T(t)));
+      // 「在家裡搭建自己的數字人工廠」 : the formula turns into its result
+      tl.to("#s5-lockA", { opacity: 0, y: -16, scale: 0.97, duration: 0.26, ease: "power2.in" }, T(75.62));
+      tl.fromTo("#s5-lockB", { opacity: 0, y: -24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: spring }, T(75.9));
+      tl.fromTo("#s5-w4", { opacity: 0.16 }, { opacity: 1, duration: 0.22, ease: "power2.out" }, T(77.12));
+      tl.fromTo("#s5-av", { scale: 0.5 }, { scale: 1, duration: 0.42, ease: "back.out(2)" }, T(76.9));
+      tl.to("#s5-lockB", { opacity: 0, y: -16, scale: 0.97, duration: 0.28, ease: "power2.in" }, T(79.22));
+
+      // 「這支影片由 Fish Audio 贊助」 (held for 4.7 s)
+      cardIn("#s5-spon", 78.16, "30% 100%");
+      cardOut("#s5-spon", 82.86);
+
+      // 「整套流程我整理成實作包，放在說明欄」
+      cardIn("#s5-pack", 80.1, "70% 100%");
+      tl.fromTo("#s5-items div", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out", stagger: 0.12 }, T(80.6));
+      tl.fromTo("#s5-desc", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2)" }, T(81.86));
+      tl.to("#s5-arrow", { keyframes: { y: [0, 8, 0] }, duration: 0.42, ease: "power2.inOut" }, T(82.3));
+      cardOut("#s5-pack", 85.08);
+
+      window.__timelines["s5-factory"] = tl;
+    })();
+  </script>
+</template>

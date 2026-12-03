@@ -1,0 +1,111 @@
+<template>
+  <style>
+/*SHARED*/
+    #root { position: absolute; inset: 0; }
+    /* face card on the raised right hand (right lane); the photo comes alive on 「嘴巴會動」.
+       Both crops put her face at (234, 232) of the 468x512 frame. */
+    #s2-media { position: relative; width: 468px; height: 512px; border-radius: 28px; overflow: hidden; background: #d8d8dc; }
+    #s2-photo { position: absolute; left: -278px; top: -364px; width: 962px; height: 1709px; object-fit: cover; }
+    #s2-live { position: absolute; left: -376px; top: -174px; width: 1219px; height: 686px; object-fit: cover; }
+    #s2-lab { position: relative; height: 72px; margin-top: 26px; }
+    #s2-labA, #s2-labB { position: absolute; left: 0; top: 0; height: 72px; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+    #s2-labB .tile { width: 72px; height: 72px; border-radius: 17px; }
+    #s2-oss { font: 700 36px/1 var(--font); color: var(--blue); }
+
+    /* voice card on the raised left hand */
+    #s2-voice .nm { display: flex; flex-direction: column; gap: 6px; }
+    #s2-wave { display: flex; align-items: center; justify-content: space-between; height: 120px; margin-top: 30px; }
+    #s2-wave i { display: block; width: 8px; border-radius: 4px; background: #d1d1d6; }
+    #s2-vrow { margin-top: 26px; }
+
+    /* the male voice is a real recording */
+    #s2-male .row { margin-top: 14px; justify-content: space-between; }
+    #s2-real { position: relative; flex: none; }
+  </style>
+  <div id="root" data-composition-id="s2-reveal" data-width="1920" data-height="1080">
+    <div id="s2-char-wrap" class="lane r">
+      <div id="s2-char" class="card">
+        <div id="s2-media" data-layout-allow-overflow>
+          <img id="s2-photo" src="assets/img/portrait.png" alt="" />
+          <video id="s2-live" class="clip" src="assets/video/intro-1080-full.mp4" muted playsinline
+            data-start="9.62" data-duration="4.75" data-media-start="8.3" data-track-index="1"></video>
+        </div>
+        <div id="s2-lab">
+          <div id="s2-labA"><div class="h2">AI 生成的臉</div></div>
+          <div id="s2-labB">
+            <div class="tile full"><img src="assets/logos/longcat.png" alt="LongCat" /></div>
+            <div class="h2">LongCat</div>
+            <div id="s2-oss">開源模型</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s2-voice-clip" class="clip" data-start="5.0" data-duration="4.95" data-track-index="2">
+      <div class="lane l"><div id="s2-voice" class="card">
+        <div class="row">
+          <div class="tile full"><img src="assets/logos/fishaudio-app.png" alt="Fish Audio" /></div>
+          <div class="nm"><div class="h2" id="s2-fa">Fish Audio</div><div class="lab" id="s2-d3">Drama 3</div></div>
+        </div>
+        <div id="s2-wave"><!--WAVE--></div>
+        <div class="body" id="s2-vrow">官方聲音「<span id="s2-sh">詩涵</span>」</div>
+      </div></div>
+    </div>
+
+    <div id="s2-male-clip" class="clip" data-start="14.08" data-duration="3.55" data-track-index="2">
+      <div class="lane l"><div id="s2-male" class="card">
+        <div class="lab">剛剛的男聲</div>
+        <div class="row">
+          <div class="h1">我本人錄音</div>
+          <div class="check" id="s2-real">✓</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const O = 20.77;
+      const T = (t) => t - O;
+      const tl = gsap.timeline({ paused: true });
+      const spring = "back.out(1.2)";
+      const cardIn = (sel, t, origin) =>
+        tl.fromTo(sel, { opacity: 0, y: 70, scale: 0.9, transformOrigin: origin },
+          { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: spring }, T(t));
+      const cardOut = (sel, t) =>
+        tl.to(sel, { opacity: 0, scale: 0.94, duration: 0.28, ease: "power2.in" }, T(t));
+
+      // 「這張臉」: the face rises off the right hand
+      cardIn("#s2-char", 23.28, "70% 100%");
+      tl.fromTo("#s2-photo", { scale: 1.1 }, { scale: 1, duration: 1.2, ease: "power3.out" }, T(23.28));
+      tl.fromTo("#s2-labA", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T(23.78));
+      // 「嘴巴會動」: the same face starts talking, credited to LongCat
+      tl.fromTo("#s2-live", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, T(30.42));
+      tl.to("#s2-photo", { opacity: 0, duration: 0.4, ease: "power2.in" }, T(30.42));
+      tl.to("#s2-labA", { opacity: 0, y: -12, duration: 0.2, ease: "power2.in" }, T(31.7));
+      // word order: 「開源模型」 lights first, then 「LongCat」
+      tl.fromTo("#s2-labB", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, T(31.86));
+      tl.fromTo(["#s2-labB .tile", "#s2-labB .h2"], { opacity: 0.22 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T(32.84));
+      tl.fromTo("#s2-labB .tile", { scale: 0.7 }, { scale: 1, duration: 0.38, ease: "back.out(2)" }, T(32.84));
+      cardOut("#s2-char", 34.74);
+
+      // 「聲音是 Fish Audio Drama 3 的官方聲音『詩涵』」 on the raised left hand
+      cardIn("#s2-voice", 25.84, "30% 100%");
+      const bars = gsap.utils.toArray("#s2-wave i");
+      tl.fromTo(bars, { scaleY: 0.15 }, { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: 0.01 }, T(26.0));
+      tl.fromTo("#s2-d3", { opacity: 0.25 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T(27.2));
+      tl.fromTo("#s2-vrow", { opacity: 0.25 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, T(28.62));
+      tl.to("#s2-sh", { color: "#007aff", duration: 0.2 }, T(29.47));
+      bars.forEach((b, i) => {
+        tl.to(b, { backgroundColor: "#007aff", duration: 0.08, ease: "none" }, T(29.45) + i * 0.02);
+      });
+      cardOut("#s2-voice", 30.3);
+
+      // 「剛剛男生那幾句，是我自己錄的」
+      cardIn("#s2-male", 34.88, "30% 100%");
+      tl.fromTo("#s2-real", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(2.4)" }, T(37.42));
+      cardOut("#s2-male", 37.98);
+
+      window.__timelines["s2-reveal"] = tl;
+    })();
+  </script>
+</template>
