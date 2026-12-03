@@ -1,0 +1,4 @@
+interface:
+  display_name: "Noise Winston 教學影片的技能"
+  short_description: "以導演判斷剪出 Noise Winston 教學影片"
+  default_prompt: "使用 $noise-winston-tutorial-video，先盤點我的教學素材、章節與臉部禁區，再提出一段可驗收的後製計畫。"

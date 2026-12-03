@@ -2,6 +2,7 @@
 
 | 週次 | 主題 | 類型 | 難度 | 預估時間 | 狀態 |
 |---|---|---|---|---:|---|
+| [2026-W49](weeks/2026/2026-w49-noise-winston-tutorial-video/README.md) | Noise Winston：教學影片後製導演 | AI Skill | 中級 | 45 分鐘 | Preview |
 | [2026-W48](weeks/2026/2026-w48-shift-pm/README.md) | Shift PM：從 MVP 到 Production 的產品化助手 | AI Skill | 中級 | 45 分鐘 | Preview |
 | [2026-W47](weeks/2026/2026-w47-forma-studio/README.md) | Forma Studio：本機數位人角色、定裝照與配音 | Local AI Tool | 中級 | 60 分鐘 | Preview |
 | [2026-W46](weeks/2026/2026-w46-all-around-you-preview/README.md) | All Around You Preview：Windows 四位置喇叭與 Agent 安裝 | Local AI Tool | 中級 | 120 分鐘 | Preview |

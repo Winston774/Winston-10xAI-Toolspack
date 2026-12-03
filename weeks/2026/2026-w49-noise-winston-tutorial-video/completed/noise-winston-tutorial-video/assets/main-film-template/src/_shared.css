@@ -1,0 +1,67 @@
+    @font-face {
+      font-family: "NotoTC";
+      src: url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: block;
+    }
+    /* Same design language as the intro (intro-hf-v2): iOS light material, solid fills only
+       (no gradients), one accent (system blue). Red appears once: the API-key warning.
+       Mobile rule: no text under 36 px at 1080p. Radii: cards 44, lens/photos 28, tiles 21. */
+    :root {
+      --font: "NotoTC", sans-serif;
+      --ink: #1d1d1f;
+      --ink2: #6e6e73;
+      --surface: rgba(252, 252, 253, 0.97);
+      --fill: #f0f0f4;
+      --tint: #e1edff;
+      --hair: rgba(60, 60, 67, 0.12);
+      --blue: #007aff;
+      --red: #ff3b30;
+      --shadow: 0 34px 80px -28px rgba(24, 26, 32, 0.42), 0 6px 18px rgba(24, 26, 32, 0.1);
+    }
+    .card {
+      position: absolute;
+      box-sizing: border-box;
+      padding: 30px 32px 32px;
+      border-radius: 44px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      font-family: var(--font);
+    }
+    .h1 { font: 800 56px/1.12 var(--font); letter-spacing: -0.005em; }
+    .h2 { font: 800 46px/1.15 var(--font); }
+    .body { font: 700 42px/1.3 var(--font); }
+    .lab { font: 600 36px/1.3 var(--font); color: var(--ink2); }
+    .num { font-family: var(--font); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; font-feature-settings: "tnum" 1; }
+    .em { color: var(--blue); }
+    .nh { gap: 16px; }
+    .nt { font: 800 38px/1 var(--font); color: var(--blue); }
+    .nt.red { color: var(--red); }
+    .row { display: flex; align-items: center; gap: 22px; }
+    .tile {
+      flex: none;
+      width: 92px;
+      height: 92px;
+      border-radius: 21px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1.5px rgba(60, 60, 67, 0.12);
+    }
+    .tile img { width: 64%; height: 64%; object-fit: contain; }
+    .tile.full img { width: 100%; height: 100%; object-fit: cover; }
+    .tile.sm { width: 64px; height: 64px; border-radius: 16px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .chip { display: inline-flex; align-items: center; height: 58px; padding: 0 24px; border-radius: 29px;
+      background: var(--tint); color: var(--blue); font: 700 36px/1 var(--font); white-space: nowrap; }
+    .badge { flex: none; width: 60px; height: 60px; border-radius: 50%; background: var(--blue); color: #fff;
+      display: grid; place-items: center; }
+    .badge svg { width: 30px; height: 30px; }
+    .badge.red { background: var(--red); }
+    .ring { position: absolute; box-sizing: border-box; border: 5px solid var(--blue); border-radius: 16px;
+      box-shadow: 0 0 0 7px rgba(0, 122, 255, 0.18), 0 10px 30px -10px rgba(0, 90, 200, 0.5); }
+    .tag { position: absolute; display: inline-flex; align-items: center; height: 62px; padding: 0 26px; border-radius: 31px;
+      background: var(--blue); color: #fff; font: 800 36px/1 var(--font); white-space: nowrap;
+      box-shadow: 0 14px 30px -12px rgba(0, 90, 200, 0.6); }

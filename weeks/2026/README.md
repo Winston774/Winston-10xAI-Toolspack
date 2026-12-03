@@ -8,6 +8,7 @@
 
 | 週次 | 主題 | 類型 | 狀態 |
 |---|---|---|---|
+| [2026-W49](2026-w49-noise-winston-tutorial-video/README.md) | Noise Winston：教學影片後製導演 | AI Skill | Preview |
 | [2026-W48](2026-w48-shift-pm/README.md) | Shift PM：從 MVP 到 Production 的產品化助手 | AI Skill | Preview |
 | [2026-W47](2026-w47-forma-studio/README.md) | Forma Studio：本機數位人角色、定裝照與配音 | Local AI Tool | Preview |
 | [2026-W46](2026-w46-all-around-you-preview/README.md) | All Around You Preview：Windows 四位置喇叭與 Agent 安裝 | Local AI Tool | Preview |

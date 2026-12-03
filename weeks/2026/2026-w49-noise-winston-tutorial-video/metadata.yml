@@ -1,0 +1,11 @@
+id: 2026-w49
+title: Noise Winston：教學影片後製導演
+type: skill
+difficulty: intermediate
+estimated_minutes: 45
+status: preview
+published_at: 2026-12-03
+version: 0.1.0
+platform: codex-agent-skills
+license: unspecified
+include_root_license: false

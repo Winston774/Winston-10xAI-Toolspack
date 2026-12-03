@@ -1,0 +1,107 @@
+    @font-face {
+      font-family: "NotoTC";
+      src: url("assets/fonts/NotoSansTC-VF.ttf") format("truetype");
+      font-weight: 100 900;
+      font-display: block;
+    }
+    /* v2 design language: iOS-style light material. Solid fills only (no gradients),
+       one accent (system blue), red only for the single bad-news moment.
+       Mobile rule: no text under 34px at 1080p; one idea per card. */
+    :root {
+      --font: "NotoTC", sans-serif;
+      --ink: #1d1d1f;
+      --ink2: #6e6e73;
+      --surface: rgba(252, 252, 253, 0.96);
+      --fill: #f0f0f4;
+      --hair: rgba(60, 60, 67, 0.12);
+      --blue: #007aff;
+      --red: #ff3b30;
+      --shadow: 0 34px 80px -28px rgba(24, 26, 32, 0.42), 0 6px 18px rgba(24, 26, 32, 0.1);
+    }
+    .card {
+      position: absolute;
+      box-sizing: border-box;
+      padding: 36px;
+      border-radius: 44px;
+      background: var(--surface);
+      backdrop-filter: blur(30px) saturate(1.5);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      font-family: var(--font);
+    }
+    /* Layout system: everything beside the face sits in one of two 540 px lanes
+       (left x 80-620, right x 1300-1840) and is centred on one line, y = 580: the middle
+       of the stage between the caption band (ends ~140) and the bottom margin (1020).
+       Cards side by side therefore share a centre, whatever their height. The chat thread
+       in section 1 uses the same line (build.py AXIS). */
+    .lane {
+      position: absolute;
+      top: 80px;
+      height: 1000px;
+      width: 540px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .lane.l { left: 80px; }
+    .lane.r { left: 1300px; }
+    .lane .card { position: relative; width: 100%; }
+    .h1 { font: 800 56px/1.12 var(--font); letter-spacing: -0.005em; }
+    .h2 { font: 800 48px/1.15 var(--font); }
+    .body { font: 700 44px/1.25 var(--font); }
+    .lab { font: 600 38px/1.25 var(--font); color: var(--ink2); }
+    .num { font-family: var(--font); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; font-feature-settings: "tnum" 1; }
+    .blue { color: var(--blue); }
+    .row { display: flex; align-items: center; gap: 22px; }
+    .tile {
+      flex: none;
+      width: 92px;
+      height: 92px;
+      border-radius: 21px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1.5px rgba(60, 60, 67, 0.12);
+    }
+    .tile img { width: 64%; height: 64%; object-fit: contain; }
+    .tile.full img { width: 100%; height: 100%; object-fit: cover; }
+    .check {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font: 900 40px/1 var(--font);
+      box-shadow: 0 10px 24px -8px rgba(0, 90, 200, 0.55);
+    }
+    .capsule {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .capsule .in {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      height: 124px;
+      padding: 0 52px;
+      border-radius: 62px;
+      background: var(--surface);
+      backdrop-filter: blur(30px) saturate(1.5);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      font: 800 58px/1 var(--font);
+      white-space: nowrap;
+    }
+    .capsule .tile { width: 80px; height: 80px; border-radius: 18px; }
+    .capsule .av { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; position: relative; flex: none; }
+    /* her face centred in the circle (face box in portrait.png: x 330-673, y 340-827 of 941x1672) */
+    .capsule .av img { position: absolute; width: 120px; left: -24px; top: -33px; }
+    .capsule .w { display: inline-block; }

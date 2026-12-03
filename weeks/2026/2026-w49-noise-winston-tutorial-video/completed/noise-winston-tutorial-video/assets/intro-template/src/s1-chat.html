@@ -1,0 +1,99 @@
+<template>
+  <style>
+/*SHARED*/
+    #root { position: absolute; inset: 0; }
+
+    /* the boss's message, in the left lane, centred on the shared line */
+    #s1-boss { padding: 30px 34px 34px; }
+    #s1-boss .av { width: 76px; height: 76px; border-radius: 50%; background: #8e8e93; color: #fff;
+      display: grid; place-items: center; font: 800 38px/1 var(--font); }
+    #s1-boss .nm { font: 800 44px/1 var(--font); }
+    #s1-boss .msg { display: flex; align-items: center; gap: 20px; margin-top: 26px; }
+    #s1-boss .bub { height: 132px; padding: 0 40px; border-radius: 48px; background: #e9e9eb;
+      display: flex; align-items: center; font: 800 84px/1 var(--font); }
+    #s1-slot { position: relative; width: 132px; height: 132px; flex: none; }
+    #s1-dash { position: absolute; inset: 0; border-radius: 36px; border: 4px dashed #aeaeb2;
+      display: grid; place-items: center; font: 800 60px/1 var(--font); color: #8e8e93; }
+    #s1-emoji { position: absolute; left: -2px; top: -2px; width: 136px; height: 136px; }
+    #s1-stamp { position: absolute; right: 34px; top: 30px; padding: 14px 28px 16px; border-radius: 22px;
+      background: var(--red); color: #fff; font: 900 50px/1 var(--font); letter-spacing: .04em;
+      box-shadow: 0 16px 34px -10px rgba(200, 30, 20, .55); }
+
+    /* 有通過？／沒通過？ opens a slot under the message; the column re-centres around it */
+    #s1-segslot { position: relative; flex: none; height: 0; }
+    #s1-seg { position: absolute; left: 0; top: 24px; width: 540px; height: 112px; padding: 10px;
+      box-sizing: border-box; border-radius: 56px; background: var(--surface); box-shadow: var(--shadow);
+      backdrop-filter: blur(30px) saturate(1.5); }
+    #s1-thumb { position: absolute; left: 10px; top: 10px; width: 260px; height: 92px; border-radius: 46px; background: var(--blue); }
+    #s1-seg .opt { position: absolute; top: 10px; width: 260px; height: 92px; display: grid; place-items: center;
+      font: 800 44px/1 var(--font); color: var(--ink); }
+    #s1-pass { left: 10px; }
+    #s1-fail { left: 270px; }
+  </style>
+  <div id="root" data-composition-id="s1-chat" data-width="1920" data-height="1080">
+    <div id="s1-col" class="lane l">
+      <div id="s1-boss-clip" class="clip" data-start="3.98" data-duration="16.6" data-track-index="1">
+        <div id="s1-boss" class="card">
+          <div class="row"><div class="av">闆</div><div class="nm">老闆</div></div>
+          <div class="msg">
+            <div class="bub"><span id="s1-text">好喔</span></div>
+            <div id="s1-slot"><div id="s1-dash">?</div><img id="s1-emoji" src="assets/img/thinking-3d.png" alt="" /></div>
+          </div>
+          <div id="s1-stamp">今晚加班</div>
+        </div>
+      </div>
+      <div id="s1-segslot">
+        <div id="s1-seg-clip" class="clip" data-start="5.4" data-duration="3.2" data-track-index="2">
+          <div id="s1-seg">
+            <div id="s1-thumb"></div>
+            <div class="opt" id="s1-pass">有通過？</div>
+            <div class="opt" id="s1-fail">沒通過？</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const spring = "back.out(1.25)";
+
+      // 「好喔」 arrives like a notification
+      tl.fromTo("#s1-boss", { opacity: 0, y: -40, scale: 0.94, transformOrigin: "50% 0%" },
+        { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: spring }, 4.02);
+      tl.fromTo("#s1-text", { opacity: 0, scale: 0.8, transformOrigin: "0% 50%" },
+        { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.22);
+
+      // 有通過？ / 沒通過？ : a slot opens under the message (the column re-centres), and the selection follows the words
+      tl.fromTo("#s1-segslot", { height: 0 }, { height: 136, duration: 0.45, ease: "power3.inOut" }, 5.42);
+      tl.fromTo("#s1-seg", { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: spring }, 5.48);
+      tl.fromTo("#s1-thumb", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" }, 6.2);
+      tl.to("#s1-pass", { color: "#ffffff", duration: 0.14 }, 6.22);
+      tl.to("#s1-thumb", { x: 260, duration: 0.34, ease: "power3.inOut" }, 6.98);
+      tl.to("#s1-pass", { color: "#1d1d1f", duration: 0.14 }, 7.02);
+      tl.to("#s1-fail", { color: "#ffffff", duration: 0.14 }, 7.1);
+      tl.to("#s1-seg", { opacity: 0, y: 12, scale: 0.97, duration: 0.25, ease: "power2.in" }, 8.25);
+      tl.to("#s1-segslot", { height: 0, duration: 0.45, ease: "power3.inOut" }, 8.32);
+
+      // 「表情符號」: an empty slot opens after 好喔
+      tl.fromTo("#s1-slot", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2)" }, 10.84);
+      // 「有啊」: 🤔 drops in
+      tl.fromTo("#s1-emoji", { opacity: 0, scale: 0.2, rotation: -24, y: -70 },
+        { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 0.5, ease: "back.out(2)" }, 12.72);
+      tl.to("#s1-dash", { opacity: 0, duration: 0.18 }, 12.8);
+      tl.to("#s1-boss", { keyframes: { scale: [1, 1.03, 1] }, duration: 0.34, ease: "power2.out" }, 12.9);
+
+      // 「不用下班了」: the verdict lands
+      tl.fromTo("#s1-stamp", { opacity: 0, scale: 2, rotation: -14 },
+        { opacity: 1, scale: 1, rotation: -7, duration: 0.16, ease: "power4.in" }, 16.48);
+      tl.to("#s1-boss", { keyframes: { y: [0, 8, -3, 1, 0] }, duration: 0.26, ease: "none" }, 16.64);
+
+      // 「嚇我」: a startled shake
+      tl.to("#s1-boss", { keyframes: { x: [0, -12, 10, -7, 4, -2, 0] }, duration: 0.38, ease: "none" }, 18.66);
+
+      tl.to("#s1-boss", { opacity: 0, scale: 0.96, duration: 0.3, ease: "power2.in" }, 20.15);
+
+      window.__timelines["s1-chat"] = tl;
+    })();
+  </script>
+</template>
