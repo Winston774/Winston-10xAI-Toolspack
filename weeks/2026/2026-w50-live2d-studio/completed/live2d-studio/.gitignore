@@ -1,0 +1,7 @@
+/data/
+/dist/
+/dist-server/
+/node_modules/
+/public/mediapipe/
+.env*
+*.log

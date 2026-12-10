@@ -1,0 +1,11 @@
+id: 2026-w50
+title: BananaLive Studio：本機 2.5D 角色與 OBS 虛擬鏡頭
+type: local-ai-tool
+difficulty: intermediate
+estimated_minutes: 60
+status: preview
+version: 1.0.0
+published_at: 2026-12-10
+platform: windows-x64-first
+license: unspecified
+include_root_license: false
