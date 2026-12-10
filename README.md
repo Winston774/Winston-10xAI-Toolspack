@@ -39,6 +39,8 @@ scripts/     驗證與打包工具
 
 ## 最新內容
 
+- [2026-W50：BananaLive Studio — 本機 2.5D 角色與 OBS 虛擬鏡頭](weeks/2026/2026-w50-live2d-studio/README.md)（學員 `1.0.0 Preview`）— 從免金鑰的 Lumina 示範走到綁定、獨立輸出與 OBS；另有選用的本機面捕與 Gemini 生圖／拆層。
+
 - [2026-W49：Noise Winston — 教學影片後製導演](weeks/2026/2026-w49-noise-winston-tutorial-video/README.md)（`0.1.0 Preview`）— 從口播與螢幕錄影整理章節、字幕、操作引導與臉部禁區，附 EP51 開場／主片範本與短片練習。
 
 - [2026-W48：Shift PM — 從 MVP 到 Production 的產品化助手](weeks/2026/2026-w48-shift-pm/README.md) — 收錄原版 `chrome-extension-saas-architect`，附完整外掛商業化路線、25 個避坑案例及三份範本。
@@ -79,6 +81,8 @@ scripts/     驗證與打包工具
 ## 授權
 
 本倉庫自行創作的程式碼、教材與隨附素材依 [MIT License](LICENSE) 授權。個別週次若含第三方或衍生專案，以該週 `metadata.yml` 與 completed 內授權檔為準；根目錄 MIT 不會覆蓋第三方授權。
+
+W50 BananaLive Studio 來源未附專案授權檔；學員包不加附或套用根目錄 MIT LICENSE。第三方依賴與模型從原發布者取得。
 
 W49 Noise Winston 教學影片技能來源未附單獨授權；學員包不加附或套用根目錄 MIT LICENSE。
 
