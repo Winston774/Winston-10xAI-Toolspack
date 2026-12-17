@@ -1,12 +1,12 @@
 # Winston 10xAI Toolspack
 
-每週一個可以直接使用、拆解、練習與分享的 AI Skill、Chrome Extension 或 Local AI Tool。
+每週一份可以直接使用、拆解與練習的 AI 教材，涵蓋技能、擴充功能、本機工具和獨立專案。
 
 ## 從這裡開始
 
 1. 前往 [CATALOG.md](CATALOG.md) 選擇一週內容。
 2. 打開該週的 `README.md`，先確認需要準備的工具。
-3. 不熟悉 Git 也沒關係：可直接從 [GitHub Releases](https://github.com/Winston774/Winston-10xAI-Toolspack/releases) 下載 ZIP。
+3. 依週次頁面的下載方式取得內容；標示「外部專案」的週次，請到原倉庫下載。其他有正式發布的週次可從 [GitHub Releases](https://github.com/Winston774/Winston-10xAI-Toolspack/releases) 下載 ZIP。
 4. 完成任務後，依照該週的「成果證據」與「通過標準」自我檢查。
 5. 到 GitHub Discussions 分享成果；安裝或程式問題請建立 Issue。
 
@@ -15,6 +15,7 @@
 - **AI Skill**：可重複使用的指令、參考資料、腳本與範例。
 - **Chrome Extension**：可在 Chrome 載入、操作與修改的擴充功能。
 - **Local AI Tool**：在自己的電腦執行、保留本地資料並可選擇串接 AI 的完整工具。
+- **外部專案**：本倉庫提供導讀、上手練習與入口，完整套件由原倉庫提供。
 
 ## 倉庫結構
 
@@ -38,6 +39,8 @@ scripts/     驗證與打包工具
 - 版本與更新紀錄
 
 ## 最新內容
+
+- [2026-W51：Solo Agent Studio — 一人公司的第一個 Agent 工作流程](weeks/2026/2026-w51-solo-agent-studio/README.md) — 從一件重複工作開始，練習逐題訪談、定義交付和權限、選擇記憶，以及換對話接續；完整套件在原倉庫。
 
 - [2026-W50：BananaLive Studio — 本機 2.5D 角色與 OBS 虛擬鏡頭](weeks/2026/2026-w50-live2d-studio/README.md)（學員 `1.0.0 Preview`）— 從免金鑰的 Lumina 示範走到綁定、獨立輸出與 OBS；另有選用的本機面捕與 Gemini 生圖／拆層。
 

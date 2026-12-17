@@ -1,0 +1,12 @@
+id: 2026-w51
+title: Solo Agent Studio：一人公司的第一個 Agent 工作流程
+type: external-resource
+difficulty: beginner
+estimated_minutes: 45
+status: preview
+version: 1.0.0
+published_at: 2026-12-17
+source_url: https://github.com/Winston774/solo-agent-studio
+source_commit: 65e54f3e6d14c9d6dc09059fc091319d7f30a04c
+license: "MIT (upstream Solo Agent Studio)"
+include_root_license: false
