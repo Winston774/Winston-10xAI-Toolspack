@@ -3,12 +3,16 @@
 ## 建立新週次
 
 1. 從 `templates/weekly-unit/` 複製一份到 `weeks/YYYY/YYYY-wNN-topic/`。
-2. 依內容類型，將 `templates/skill/`、`templates/chrome-extension/` 或 `templates/local-ai-tool/` 複製到該週的 `completed/`。
+2. 依內容類型，將 `templates/skill/`、`templates/chrome-extension/` 或 `templates/local-ai-tool/` 複製到該週的 `completed/`。如果使用已獨立發布的專案，請走下方「外部專案」方式。
 3. 完成該週 `README.md`、`metadata.yml`、starter、completed、assets 與 tests。
 4. 更新 `CATALOG.md`。
 5. 在 Windows PowerShell 執行 `powershell -ExecutionPolicy Bypass -File .\scripts\validate-repo.ps1`。
 6. 建立 Pull Request，確認安裝流程與通過標準後合併。
 7. 建立標籤與 GitHub Release，例如 `2026-w31-v1.0.0`。
+
+## 外部專案
+
+專案已有獨立 GitHub 倉庫的週次，可使用 `type: external-resource`，並在 `metadata.yml` 的 `source_url` 填寫 `https://github.com/OWNER/REPO`。請保留該週的 README、講義及成果驗收；`completed/` 只放一份含來源連結的 `README.md`，程式、技能及下載以原倉庫為準。週次 ZIP 只打包教材與入口。發布前，從學員視角另核對原倉庫及下載權限；本機驗證只檢查結構與連結格式。
 
 ## 個別週次的授權檔
 

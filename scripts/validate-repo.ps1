@@ -121,7 +121,7 @@ foreach ($yearDirectory in $yearDirectories) {
         if ($metadataValues.id -and -not $unit.Name.StartsWith("$($metadataValues.id)-")) {
             $errors.Add("$($unit.Name) does not match metadata id $($metadataValues.id)")
         }
-        if ($metadataValues.type -and $metadataValues.type -notin @('skill', 'chrome-extension', 'local-ai-tool')) {
+        if ($metadataValues.type -and $metadataValues.type -notin @('skill', 'chrome-extension', 'local-ai-tool', 'external-resource')) {
             $errors.Add("$($unit.Name) has invalid type $($metadataValues.type)")
         }
         if ($metadataValues.difficulty -and $metadataValues.difficulty -notin @('beginner', 'intermediate', 'advanced')) {
@@ -138,6 +138,27 @@ foreach ($yearDirectory in $yearDirectories) {
         }
         if ($metadataValues.version -and $metadataValues.version -notmatch '^\d+\.\d+\.\d+$') {
             $errors.Add("$($unit.Name) version must use MAJOR.MINOR.PATCH")
+        }
+
+        if ($metadataValues.type -eq 'external-resource') {
+            $sourceUrl = Get-MetadataValue -Content $metadataContent -Key 'source_url'
+            $entryPath = Join-Path $unit.FullName 'completed/README.md'
+            if ($sourceUrl -cnotmatch '\Ahttps://github\.com/[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9][A-Za-z0-9_.-]*\z') {
+                $errors.Add("$($unit.Name) source_url must be a canonical HTTPS GitHub repository URL")
+            }
+            $entryDirectory = Join-Path $unit.FullName 'completed'
+            if (Test-Path -LiteralPath $entryDirectory -PathType Container) {
+                $entryItems = @(Get-ChildItem -LiteralPath $entryDirectory -Force)
+                if ($entryItems.Count -ne 1 -or $entryItems[0].Name -cne 'README.md' -or $entryItems[0].PSIsContainer) {
+                    $errors.Add("$($unit.Name) external completed directory must contain only README.md")
+                }
+            }
+            if ($sourceUrl -and (Test-Path -LiteralPath $entryPath -PathType Leaf)) {
+                $entryContent = Get-Content -LiteralPath $entryPath -Raw -Encoding UTF8
+                if (-not $entryContent -or -not $entryContent.Contains("]($sourceUrl)")) {
+                    $errors.Add("$($unit.Name) completed/README.md must link to its source_url")
+                }
+            }
         }
 
         if ($metadataValues.type -eq 'skill') {

@@ -2,6 +2,7 @@
 
 | 週次 | 主題 | 類型 | 難度 | 預估時間 | 狀態 |
 |---|---|---|---|---:|---|
+| [2026-W51](weeks/2026/2026-w51-solo-agent-studio/README.md) | Solo Agent Studio：一人公司的第一個 Agent 工作流程 | 外部專案 | 入門 | 45 分鐘 | Preview |
 | [2026-W50](weeks/2026/2026-w50-live2d-studio/README.md) | BananaLive Studio：本機 2.5D 角色與 OBS 虛擬鏡頭 | Local AI Tool | 中級 | 60 分鐘 | Preview |
 | [2026-W49](weeks/2026/2026-w49-noise-winston-tutorial-video/README.md) | Noise Winston：教學影片後製導演 | AI Skill | 中級 | 45 分鐘 | Preview |
 | [2026-W48](weeks/2026/2026-w48-shift-pm/README.md) | Shift PM：從 MVP 到 Production 的產品化助手 | AI Skill | 中級 | 45 分鐘 | Preview |
